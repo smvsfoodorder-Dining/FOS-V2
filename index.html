@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SMVS Hospital Dining</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" allow="geolocation; microphone; camera; midi; encrypted-media;"></iframe>
+
+  <script>
+    (function() {
+      // 1. Your new Apps Script Web App Deployment URL
+      const WEB_APP_BASE = "https://script.google.com/macros/s/AKfycbxzvX6Qo1QdcmBhE4oH9poIASUM4F5DHnjYe2W2atVDpwEboAVnM2VL4QW7ZijH2yVg/exec";
+      
+      // 2. Read room and token from incoming QR scan
+      const urlParams = new URLSearchParams(window.location.search);
+      const room = urlParams.get('room') || "";
+      const token = urlParams.get('token') || "";
+
+      // 3. Pass parameters to Web App
+      let targetUrl = WEB_APP_BASE;
+      if (room || token) {
+        targetUrl += `?room=${encodeURIComponent(room)}&token=${encodeURIComponent(token)}`;
+      }
+
+      // 4. Load full screen inside wrapper
+      document.getElementById('appFrame').src = targetUrl;
+    })();
+  </script>
+</body>
+</html>
